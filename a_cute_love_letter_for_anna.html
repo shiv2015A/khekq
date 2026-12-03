@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FFF5F7" />
+  <title>For Anna 💌</title>
+
+  <!-- Cozy Rounded Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            blush: '#FFF0F3',
+            cream: '#FFFBF4',
+            peach: '#FFE8E0',
+            lavender: '#F4EEFF',
+            roseSoft: '#FF8FA3',
+            roseAccent: '#FF6B8B',
+            cocoa: '#4A353B',
+            cocoaSoft: '#7D6169',
+          },
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            sans: ['Quicksand', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Dreamy Pastel Gradient Background */
+    html, body {
+      background: linear-gradient(155deg, #FFF5F7 0%, #FFFBF4 38%, #FFE8E0 72%, #F4EEFF 100%);
+      color: #4A353B;
+      font-family: 'Quicksand', sans-serif;
+      overflow-x: hidden;
+      overflow-x: clip;
+      min-height: 100vh;
+      min-height: 100dvh;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    button, a {
+      touch-action: manipulation;
+    }
+
+    /* Full-Screen Floating Hearts & Confetti Canvas */
+    #hearts-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    /* Cozy Pastel Stationery Card */
+    .cozy-card {
+      background: rgba(255, 251, 244, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(255, 143, 163, 0.38);
+      box-shadow: 0 14px 32px rgba(255, 107, 139, 0.1), 0 3px 10px rgba(74, 53, 59, 0.04);
+    }
+
+    /* Pastel Washi-Tape Strips */
+    .washi-tape {
+      position: absolute;
+      width: 74px;
+      height: 22px;
+      border-radius: 6px;
+      opacity: 0.78;
+      pointer-events: none;
+    }
+
+    /* Gentle Envelope Bobbing Animation */
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0px) rotate(-0.8deg); }
+      50% { transform: translateY(-9px) rotate(0.8deg); }
+    }
+    .animate-bob {
+      animation: floatBob 3.2s ease-in-out infinite;
+    }
+
+    /* Wax Seal Heart Pulse */
+    @keyframes heartPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+    .animate-heart-pulse {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: heartPulse 1.6s ease-in-out infinite;
+    }
+
+    /* Envelope Flap Opening */
+    #envelope-flap {
+      transform-origin: 150px 70px;
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .envelope-opened #envelope-flap {
+      transform: rotateX(180deg);
+    }
+
+    /* Vinyl Spin Animation */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .vinyl-spinning {
+      animation: spinSlow 4.5s linear infinite;
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s ease-out, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Floating Sparkles & Mwa Stickers */
+    @keyframes sparkleFloat {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.7) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx)), calc(-50% - 46px)) scale(1.25) rotate(var(--rot));
+      }
+    }
+    .tap-sparkle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      animation: sparkleFloat 0.85s ease-out forwards;
+      user-select: none;
+    }
+
+    @keyframes mwaPop {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.5) rotate(var(--rot));
+      }
+      20% {
+        opacity: 1;
+        transform: translate(-50%, -65%) scale(1.1) rotate(var(--rot));
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx)), calc(-50% - 140px)) scale(1.25) rotate(var(--rot));
+      }
+    }
+    .mwa-sticker {
+      position: fixed;
+      pointer-events: none;
+      z-index: 65;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      color: #FF6B8B;
+      background: rgba(255, 251, 244, 0.94);
+      border: 1.5px solid rgba(255, 143, 163, 0.55);
+      padding: 4px 12px;
+      border-radius: 999px;
+      box-shadow: 0 8px 18px rgba(255, 107, 139, 0.22);
+      animation: mwaPop 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      user-select: none;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body class="selection:bg-roseSoft/30 selection:text-cocoa">
+
+  <!-- Local Song Audio (Place song.mp3 next to index.html locally or on Vercel) -->
+  <audio id="bg-song" src="./song.mp3" preload="auto" playsinline></audio>
+
+  <!-- Full-Screen Pastel Hearts & Confetti Canvas -->
+  <canvas id="hearts-canvas"></canvas>
+
+  <!-- Floating Spinning Vinyl Music Pill (Play / Pause ./song.mp3) -->
+  <div
+    id="music-player-pill"
+    style="bottom: max(0.85rem, env(safe-area-inset-bottom));"
+    class="fixed right-3.5 sm:right-4 z-50 hidden items-center gap-2 pl-2 pr-3 py-1.5 sm:py-2 rounded-full bg-cream/95 backdrop-blur-md border border-roseSoft/50 shadow-[0_10px_28px_rgba(255,107,139,0.22)] transition-all duration-300 max-w-[calc(100vw-1.75rem)]"
+  >
+    <button
+      id="music-toggle-btn"
+      type="button"
+      class="flex items-center gap-2.5 text-left focus:outline-none cursor-pointer"
+      aria-label="Play or pause background song"
+    >
+      <!-- Mini Vinyl Disc -->
+      <div
+        id="vinyl-disc"
+        class="w-9 h-9 rounded-full bg-gradient-to-tr from-[#3a282e] via-[#5c434b] to-[#3a282e] border-2 border-roseSoft/70 flex items-center justify-center shrink-0 shadow-inner"
+      >
+        <div class="w-3.5 h-3.5 rounded-full bg-roseAccent flex items-center justify-center">
+          <div class="w-1.5 h-1.5 rounded-full bg-cream"></div>
+        </div>
+      </div>
+
+      <div class="leading-tight pr-1 min-w-0">
+        <p class="font-display text-xs font-bold text-cocoa truncate max-w-[135px]">Sanu Ek Pal Chain</p>
+        <p id="music-status-text" class="text-[11px] font-bold text-roseAccent truncate">Playing 🎶</p>
+      </div>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       STEP 1: ANIMATED LOVE ENVELOPE INTRO (Full-screen overlay)
+  ========================================================= -->
+  <section
+    id="envelope-intro"
+    class="fixed inset-0 z-30 min-h-[100dvh] overflow-y-auto flex flex-col items-center justify-center px-5 py-10 text-center transition-all duration-700"
+    style="background: linear-gradient(155deg, #FFF5F7 0%, #FFFBF4 38%, #FFE8E0 72%, #F4EEFF 100%); padding-top: max(2.5rem, env(safe-area-inset-top)); padding-bottom: max(2.5rem, env(safe-area-inset-bottom));"
+  >
+    <div class="max-w-md w-full flex flex-col items-center space-y-5 sm:space-y-6">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cream/90 border border-roseSoft/40 shadow-sm text-xs font-bold text-cocoaSoft">
+        <span>✨</span>
+        <span>A little love letter for you</span>
+        <span>✨</span>
+      </div>
+
+      <h1 class="font-display text-[26px] sm:text-4xl font-bold text-cocoa leading-snug px-2">
+        Hey Anna... don't close this yet 🥺
+      </h1>
+
+      <!-- Interactive Pastel SVG Envelope with Glossy Pink Heart Wax Seal -->
+      <div class="relative pt-2 pb-1 flex items-center justify-center">
+        <button
+          id="open-envelope-btn"
+          type="button"
+          class="group relative focus:outline-none animate-bob cursor-pointer p-2"
+          aria-label="Tap the heart to open the love letter"
+        >
+          <!-- Soft Pink Aura -->
+          <div class="absolute inset-4 bg-roseAccent/20 rounded-3xl blur-2xl group-hover:scale-110 transition-transform duration-500"></div>
+
+          <svg
+            id="love-envelope-svg"
+            viewBox="0 0 300 225"
+            class="relative w-60 max-w-[78vw] sm:w-72 h-auto drop-shadow-[0_14px_26px_rgba(255,107,139,0.22)]"
+          >
+            <defs>
+              <linearGradient id="envBody" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFFBF4" />
+                <stop offset="100%" stop-color="#FFE4EC" />
+              </linearGradient>
+              <linearGradient id="envFlapGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#FFD6E2" />
+                <stop offset="100%" stop-color="#FFEBF1" />
+              </linearGradient>
+              <linearGradient id="heartWax" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FF8FA3" />
+                <stop offset="100%" stop-color="#FF5C82" />
+              </linearGradient>
+            </defs>
+
+            <!-- Inner Note Peeking Out -->
+            <rect x="34" y="40" width="232" height="145" rx="14" fill="#FFFFFF" stroke="#FFD6E2" stroke-width="2" />
+            <line x1="68" y1="68" x2="232" y2="68" stroke="#FFE0E9" stroke-width="5" stroke-linecap="round" />
+            <line x1="88" y1="86" x2="212" y2="86" stroke="#FFE8E0" stroke-width="5" stroke-linecap="round" />
+
+            <!-- Envelope Main Body -->
+            <rect x="20" y="65" width="260" height="145" rx="22" fill="url(#envBody)" stroke="#FFB3C1" stroke-width="2.5" />
+
+            <!-- Bottom Inner Fold Lines -->
+            <path d="M24 202 L150 124 L276 202" fill="#FFF0F5" stroke="#FFC2D1" stroke-width="2" stroke-linejoin="round" />
+            <path d="M24 72 L118 135" stroke="#FFD6E2" stroke-width="2" stroke-linecap="round" />
+            <path d="M276 72 L182 135" stroke="#FFD6E2" stroke-width="2" stroke-linecap="round" />
+
+            <!-- Top Flap -->
+            <g id="envelope-flap">
+              <path
+                d="M22 72 Q150 175 278 72 L272 67 Q150 67 28 67 Z"
+                fill="url(#envFlapGrad)"
+                stroke="#FFB3C1"
+                stroke-width="2.5"
+                stroke-linejoin="round"
+              />
+            </g>
+
+            <!-- Pulsing Glossy Pink Heart Wax Seal -->
+            <g class="animate-heart-pulse">
+              <circle cx="150" cy="128" r="27" fill="#FF6B8B" opacity="0.16" />
+              <path
+                d="M150 147 C150 147 123 130 123 114 C123 105 130 99 138 99 C144 99 148 102 150 106 C152 102 156 99 162 99 C170 99 177 105 177 114 C177 130 150 147 150 147 Z"
+                fill="url(#heartWax)"
+                stroke="#FFFBF4"
+                stroke-width="3"
+              />
+              <!-- Tiny Gloss Highlight -->
+              <ellipse cx="137" cy="111" rx="4.5" ry="2.5" transform="rotate(-28 137 111)" fill="#FFFFFF" opacity="0.65" />
+            </g>
+          </svg>
+        </button>
+      </div>
+
+      <p class="font-display text-base sm:text-lg font-semibold text-roseAccent">
+        Tap the heart to open 💌
+      </p>
+      <p class="text-xs font-semibold text-cocoaSoft/80">
+        (turn your sound on a little 🎶)
+      </p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MAIN LOVEY-DOVEY JOURNEY (Revealed after envelope opens)
+  ========================================================= -->
+  <main id="main-journey" class="relative z-10 hidden max-w-xl mx-auto px-4 sm:px-7 pt-8 sm:pt-12 pb-32 sm:pb-24 space-y-11 sm:space-y-16">
+
+    <!-- -------------------------------------------------------
+         STEP 2: THE MAIN LOVE LETTER (EXACT USER TEXT)
+    ------------------------------------------------------- -->
+    <section id="love-letter-section" class="reveal">
+      <div class="cozy-card rounded-[1.8rem] sm:rounded-[2rem] p-5 sm:p-9 relative">
+        <!-- Cute Pastel Washi Tape -->
+        <div class="washi-tape bg-roseSoft/55 -top-3 left-6 sm:left-8 -rotate-6"></div>
+        <div class="washi-tape bg-lavender -top-3 right-6 sm:right-8 rotate-6 border border-purple-200/70"></div>
+
+        <div class="text-center space-y-2 mb-6">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-blush border border-roseSoft/40 text-xs font-bold text-roseAccent">
+            From my whole heart 💗
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-cocoa">
+            Dear Anna,
+          </h2>
+        </div>
+
+        <div class="space-y-4 text-[15px] sm:text-base font-semibold leading-relaxed text-cocoa/90">
+          <p>
+            I know I messed up big time, and I hate that I made you sad. Lying to you and not blocking her right away was so stupid of me. You didn't deserve that for even a second.
+          </p>
+          <p>
+            Truth is, nobody even comes close to you, my whole day feels weirdly empty when we're not talking. And I am so so sooo sorryy Anna i really am.
+          </p>
+        </div>
+
+        <!-- Highlighted Blush-Pink Callout Box + Bombard With Kisses Button -->
+        <div class="mt-6 rounded-2xl bg-gradient-to-br from-blush via-[#FFE6EE] to-peach/80 border-2 border-roseSoft/50 p-4 sm:p-6 text-center space-y-4 shadow-sm">
+          <p class="font-display text-[15px] sm:text-lg font-bold text-roseAccent leading-relaxed break-words [overflow-wrap:anywhere]">
+            JUST COME TO ME I'LL BOMBARDE YOU WITH KISSES MWA MWA MWA MWA MWA MWA AND HUGGIEEEEEEEEEEEE╰(*°▽°*)╯
+          </p>
+
+          <div class="flex flex-col items-center gap-2.5 pt-1">
+            <button
+              id="btn-bombard-kisses"
+              type="button"
+              class="w-full sm:w-auto px-5 py-3 sm:py-2.5 rounded-full bg-gradient-to-r from-roseAccent to-roseSoft text-white font-display font-bold text-sm shadow-[0_8px_20px_rgba(255,107,139,0.35)] hover:scale-105 active:scale-95 transition-transform cursor-pointer"
+            >
+              Bombard Me With Kisses 💋
+            </button>
+            <p id="kiss-counter-text" class="text-xs font-bold text-cocoaSoft min-h-[18px]">
+              Tap to collect emergency forehead &amp; cheek kisses 🥺
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------
+         STEP 3: TAPPABLE LOVE NOTES + HEART METER
+    ------------------------------------------------------- -->
+    <section id="love-notes-section" class="reveal space-y-5">
+      <div class="text-center space-y-2">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-lavender border border-purple-200 text-xs font-bold text-cocoa">
+          Tap each card to open ✨
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-cocoa">
+          Little Things I Adore About You 🌸
+        </h2>
+      </div>
+
+      <!-- Heart Meter Bar -->
+      <div class="cozy-card rounded-2xl p-4 space-y-2">
+        <div class="flex items-center justify-between text-xs font-bold text-cocoaSoft">
+          <span>Anna's Heart Meter 💗</span>
+          <span id="heart-meter-label" class="text-roseAccent font-display">0%</span>
+        </div>
+        <div class="w-full h-3.5 rounded-full bg-blush border border-roseSoft/30 overflow-hidden">
+          <div
+            id="heart-meter-bar"
+            class="h-full w-0 rounded-full bg-gradient-to-r from-roseSoft via-roseAccent to-[#FF9EBB] transition-all duration-500 ease-out"
+          ></div>
+        </div>
+      </div>
+
+      <!-- 5 Tappable Love Note Cards -->
+      <div id="love-notes-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <button
+          type="button"
+          class="love-note-card cozy-card rounded-2xl p-4 sm:p-5 text-left transition-all duration-300 hover:border-roseAccent/70 active:scale-[0.98] cursor-pointer"
+          data-opened="false"
+          data-note="Your laugh literally resets my whole mood in two seconds flat 🥺💗"
+        >
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xl">🌷</span>
+            <span class="note-status text-[11px] font-display font-bold px-2.5 py-0.5 rounded-full bg-blush text-roseAccent border border-roseSoft/40">Tap me</span>
+          </div>
+          <p class="note-body font-display text-[15px] font-bold text-cocoaSoft">Reason #1 why you're my favorite...</p>
+        </button>
+
+        <button
+          type="button"
+          class="love-note-card cozy-card rounded-2xl p-4 sm:p-5 text-left transition-all duration-300 hover:border-roseAccent/70 active:scale-[0.98] cursor-pointer"
+          data-opened="false"
+          data-note="Even when I'm doing nothing, talking to you is the best part of my day ☀️"
+        >
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xl">🍓</span>
+            <span class="note-status text-[11px] font-display font-bold px-2.5 py-0.5 rounded-full bg-peach text-cocoaSoft border border-roseSoft/40">Tap me</span>
+          </div>
+          <p class="note-body font-display text-[15px] font-bold text-cocoaSoft">Reason #2 why my day feels empty...</p>
+        </button>
+
+        <button
+          type="button"
+          class="love-note-card cozy-card rounded-2xl p-4 sm:p-5 text-left transition-all duration-300 hover:border-roseAccent/70 active:scale-[0.98] cursor-pointer"
+          data-opened="false"
+          data-note="You're genuinely the prettiest, cutest, sweetest human I've ever known ✨"
+        >
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xl">🦋</span>
+            <span class="note-status text-[11px] font-display font-bold px-2.5 py-0.5 rounded-full bg-lavender text-cocoaSoft border border-purple-200">Tap me</span>
+          </div>
+          <p class="note-body font-display text-[15px] font-bold text-cocoaSoft">Reason #3 nobody comes close...</p>
+        </button>
+
+        <button
+          type="button"
+          class="love-note-card cozy-card rounded-2xl p-4 sm:p-5 text-left transition-all duration-300 hover:border-roseAccent/70 active:scale-[0.98] cursor-pointer"
+          data-opened="false"
+          data-note="You deserve to feel 100% safe, chosen, and adored every single day 🫶"
+        >
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xl">☁️</span>
+            <span class="note-status text-[11px] font-display font-bold px-2.5 py-0.5 rounded-full bg-blush text-roseAccent border border-roseSoft/40">Tap me</span>
+          </div>
+          <p class="note-body font-display text-[15px] font-bold text-cocoaSoft">Reason #4 I'm doing better for you...</p>
+        </button>
+
+        <button
+          type="button"
+          class="love-note-card sm:col-span-2 cozy-card rounded-2xl p-4 sm:p-5 text-left transition-all duration-300 hover:border-roseAccent/70 active:scale-[0.98] cursor-pointer"
+          data-opened="false"
+          data-note="Because it's always been you, Anna. Only you. Forever and ever 💍💗"
+        >
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xl">💌</span>
+            <span class="note-status text-[11px] font-display font-bold px-2.5 py-0.5 rounded-full bg-peach text-roseAccent border border-roseSoft/40">Tap me</span>
+          </div>
+          <p class="note-body font-display text-[15px] font-bold text-cocoaSoft">And the biggest reason of all...</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------
+         STEP 3.5: SCRATCH-OFF SECRET CARD
+    ------------------------------------------------------- -->
+    <section id="scratch-section" class="reveal space-y-4">
+      <div class="text-center space-y-1.5">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-blush border border-roseSoft/40 text-xs font-bold text-roseAccent">
+          Rub with your finger ✨
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-cocoa">
+          Secret Note Just For You 🤫💗
+        </h2>
+      </div>
+
+      <div
+        id="scratch-container"
+        class="relative w-full h-44 sm:h-48 rounded-[1.75rem] overflow-hidden cozy-card border-2 border-roseSoft/50 select-none"
+      >
+        <!-- Hidden Sweet Message Underneath -->
+        <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-cream via-blush to-peach/70">
+          <span class="text-2xl mb-1.5">🥺💗</span>
+          <p class="font-display text-base sm:text-lg font-bold text-cocoa leading-snug">
+            I miss your voice, your face, and your cute little texts more than anything in this world.
+          </p>
+          <p class="text-xs font-bold text-roseAccent mt-1.5">
+            — Yours forever (pls let me hug you soon) 🫂
+          </p>
+        </div>
+
+        <!-- Shimmering Scratchable Foil Canvas -->
+        <canvas
+          id="scratch-canvas"
+          class="absolute inset-0 w-full h-full cursor-pointer transition-opacity duration-700"
+          style="touch-action: none;"
+        ></canvas>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------
+         STEP 3.75: REDEEMABLE "SORRY" COUPONS
+    ------------------------------------------------------- -->
+    <section id="coupons-section" class="reveal space-y-5">
+      <div class="text-center space-y-2">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-lavender border border-purple-200 text-xs font-bold text-cocoa">
+          Tap to claim yours 🎟️
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-cocoa">
+          Official "I'm Sorry" Coupons 🎀
+        </h2>
+      </div>
+
+      <div class="space-y-3.5 sm:space-y-4">
+        <!-- Coupon 1 -->
+        <button
+          type="button"
+          class="coupon-ticket w-full text-left cozy-card bg-blush/95 rounded-2xl px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-3 sm:gap-4 hover:border-roseAccent/70 transition-all duration-300 cursor-pointer"
+          data-claimed="false"
+        >
+          <div class="pr-2 sm:pr-3 min-w-0">
+            <p class="font-display text-[15px] sm:text-lg font-bold text-cocoa leading-snug">1x Food Date of Your Choice</p>
+            <p class="text-xs sm:text-sm font-semibold text-cocoaSoft mt-0.5 leading-snug">
+              My treat, zero budget complaints, dessert mandatory 🍰
+            </p>
+          </div>
+          <div class="pl-3 sm:pl-4 border-l-2 border-dashed border-roseSoft/55 shrink-0 flex flex-col items-center justify-center min-w-[80px] sm:min-w-[92px]">
+            <span class="coupon-badge text-[11px] sm:text-xs font-display font-bold px-2.5 sm:px-3 py-1.5 rounded-full bg-cream text-roseAccent border border-roseSoft/50 whitespace-nowrap">
+              Claim 🎟️
+            </span>
+          </div>
+        </button>
+
+        <!-- Coupon 2 -->
+        <button
+          type="button"
+          class="coupon-ticket w-full text-left cozy-card bg-peach/65 rounded-2xl px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-3 sm:gap-4 hover:border-roseAccent/70 transition-all duration-300 cursor-pointer"
+          data-claimed="false"
+        >
+          <div class="pr-2 sm:pr-3 min-w-0">
+            <p class="font-display text-[15px] sm:text-lg font-bold text-cocoa leading-snug">Unlimited Huggies &amp; Forehead Kisses</p>
+            <p class="text-xs sm:text-sm font-semibold text-cocoaSoft mt-0.5 leading-snug">
+              Redeemable immediately &amp; forever 🥺💋
+            </p>
+          </div>
+          <div class="pl-3 sm:pl-4 border-l-2 border-dashed border-roseSoft/55 shrink-0 flex flex-col items-center justify-center min-w-[80px] sm:min-w-[92px]">
+            <span class="coupon-badge text-[11px] sm:text-xs font-display font-bold px-2.5 sm:px-3 py-1.5 rounded-full bg-cream text-roseAccent border border-roseSoft/50 whitespace-nowrap">
+              Claim 🎟️
+            </span>
+          </div>
+        </button>
+
+        <!-- Coupon 3 -->
+        <button
+          type="button"
+          class="coupon-ticket w-full text-left cozy-card bg-lavender/80 rounded-2xl px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-3 sm:gap-4 hover:border-roseAccent/70 transition-all duration-300 cursor-pointer"
+          data-claimed="false"
+        >
+          <div class="pr-2 sm:pr-3 min-w-0">
+            <p class="font-display text-[15px] sm:text-lg font-bold text-cocoa leading-snug">1x Movie / Hangout Pick</p>
+            <p class="text-xs sm:text-sm font-semibold text-cocoaSoft mt-0.5 leading-snug">
+              You pick everything, I just sit there admiring you 🎬💗
+            </p>
+          </div>
+          <div class="pl-3 sm:pl-4 border-l-2 border-dashed border-roseSoft/55 shrink-0 flex flex-col items-center justify-center min-w-[80px] sm:min-w-[92px]">
+            <span class="coupon-badge text-[11px] sm:text-xs font-display font-bold px-2.5 sm:px-3 py-1.5 rounded-full bg-cream text-roseAccent border border-roseSoft/50 whitespace-nowrap">
+              Claim 🎟️
+            </span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------
+         STEP 4: PINKY PROMISES
+    ------------------------------------------------------- -->
+    <section id="promises-section" class="reveal space-y-5">
+      <div class="text-center space-y-2">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-peach border border-roseSoft/30 text-xs font-bold text-cocoa">
+          Tap each one to seal it 💌
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-cocoa">
+          My Pinky Promises to You 🤙💗
+        </h2>
+      </div>
+
+      <div id="promises-list" class="space-y-3">
+        <!-- Promise 1 -->
+        <button
+          type="button"
+          class="promise-pill w-full text-left cozy-card rounded-2xl p-3.5 sm:p-5 flex items-center justify-between gap-2.5 sm:gap-3.5 hover:border-roseAccent/60 transition-all duration-300 group cursor-pointer"
+          data-sealed="false"
+        >
+          <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+            <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-blush border border-roseSoft/40 flex items-center justify-center text-base sm:text-lg shrink-0 group-hover:scale-110 transition-transform">
+              🤞
+            </span>
+            <span class="text-[13px] sm:text-[15px] font-bold text-cocoa leading-snug">
+              No more lies or hiding anything — 100% honesty with you, always.
+            </span>
+          </div>
+          <span class="promise-stamp text-[11px] sm:text-xs font-display font-semibold px-2.5 sm:px-3 py-1.5 rounded-full bg-blush text-cocoaSoft border border-roseSoft/40 shrink-0 whitespace-nowrap transition-all">
+            Tap to seal
+          </span>
+        </button>
+
+        <!-- Promise 2 -->
+        <button
+          type="button"
+          class="promise-pill w-full text-left cozy-card rounded-2xl p-3.5 sm:p-5 flex items-center justify-between gap-2.5 sm:gap-3.5 hover:border-roseAccent/60 transition-all duration-300 group cursor-pointer"
+          data-sealed="false"
+        >
+          <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+            <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-peach border border-roseSoft/40 flex items-center justify-center text-base sm:text-lg shrink-0 group-hover:scale-110 transition-transform">
+              🛡️
+            </span>
+            <span class="text-[13px] sm:text-[15px] font-bold text-cocoa leading-snug">
+              Zero hesitation on boundaries — your peace and feelings always come first.
+            </span>
+          </div>
+          <span class="promise-stamp text-[11px] sm:text-xs font-display font-semibold px-2.5 sm:px-3 py-1.5 rounded-full bg-blush text-cocoaSoft border border-roseSoft/40 shrink-0 whitespace-nowrap transition-all">
+            Tap to seal
+          </span>
+        </button>
+
+        <!-- Promise 3 -->
+        <button
+          type="button"
+          class="promise-pill w-full text-left cozy-card rounded-2xl p-3.5 sm:p-5 flex items-center justify-between gap-2.5 sm:gap-3.5 hover:border-roseAccent/60 transition-all duration-300 group cursor-pointer"
+          data-sealed="false"
+        >
+          <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+            <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-lavender border border-purple-200 flex items-center justify-center text-base sm:text-lg shrink-0 group-hover:scale-110 transition-transform">
+              🫶
+            </span>
+            <span class="text-[13px] sm:text-[15px] font-bold text-cocoa leading-snug">
+              Listening to your heart instead of being dumb or stubborn.
+            </span>
+          </div>
+          <span class="promise-stamp text-[11px] sm:text-xs font-display font-semibold px-2.5 sm:px-3 py-1.5 rounded-full bg-blush text-cocoaSoft border border-roseSoft/40 shrink-0 whitespace-nowrap transition-all">
+            Tap to seal
+          </span>
+        </button>
+
+        <!-- Promise 4 -->
+        <button
+          type="button"
+          class="promise-pill w-full text-left cozy-card rounded-2xl p-3.5 sm:p-5 flex items-center justify-between gap-2.5 sm:gap-3.5 hover:border-roseAccent/60 transition-all duration-300 group cursor-pointer"
+          data-sealed="false"
+        >
+          <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+            <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-blush border border-roseSoft/40 flex items-center justify-center text-base sm:text-lg shrink-0 group-hover:scale-110 transition-transform">
+              😘
+            </span>
+            <span class="text-[13px] sm:text-[15px] font-bold text-cocoa leading-snug">
+              Unlimited kisses, forehead boops, and huggies on demand 24/7.
+            </span>
+          </div>
+          <span class="promise-stamp text-[11px] sm:text-xs font-display font-semibold px-2.5 sm:px-3 py-1.5 rounded-full bg-blush text-cocoaSoft border border-roseSoft/40 shrink-0 whitespace-nowrap transition-all">
+            Tap to seal
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------
+         STEP 5: THE PLAYFUL FINALE WITH AUTOMATIC WHATSAPP LAUNCH
+    ------------------------------------------------------- -->
+    <section id="finale-section" class="reveal">
+      <div class="cozy-card rounded-[2rem] sm:rounded-[2.2rem] p-6 sm:p-10 text-center relative overflow-hidden border-2 border-roseSoft/45">
+        <!-- Default Question State -->
+        <div id="finale-question" class="space-y-6">
+          <div class="text-4xl">🥺👉👈</div>
+          <div class="space-y-2">
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-cocoa leading-snug">
+              So... can I please come give you a thousand huggies, Anna?
+            </h2>
+            <p class="text-sm font-semibold text-cocoaSoft">
+              I'm literally waiting right by my phone for you 💗
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2">
+            <button
+              id="btn-come-here"
+              type="button"
+              class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-gradient-to-r from-roseAccent to-roseSoft text-white font-display font-bold text-base shadow-[0_12px_26px_rgba(255,107,139,0.38)] hover:scale-105 active:scale-95 transition-transform cursor-pointer"
+            >
+              Okay fine... come here ❤️
+            </button>
+
+            <button
+              id="btn-still-mad"
+              type="button"
+              class="w-full sm:w-auto px-6 py-3.5 rounded-full bg-lavender border border-purple-200 text-cocoa font-display font-semibold text-sm transition-all duration-300 cursor-pointer"
+            >
+              Still mad 😤
+            </button>
+          </div>
+        </div>
+
+        <!-- Yay State (Primary Option Selected) -->
+        <div id="finale-yay" class="hidden space-y-5 py-2">
+          <div class="text-5xl">🥰🎉💋</div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-roseAccent">
+            YAYYY!! Coming right now Anna!!
+          </h2>
+          <p class="text-sm sm:text-base font-semibold text-cocoaSoft">
+            Opening WhatsApp so you can send it — get ready for infinite mwa mwa kisses and huggies!! ╰(*°▽°*)╯
+          </p>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
+            <a
+              id="wa-fallback-yay"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full sm:w-auto px-6 py-3 rounded-full bg-gradient-to-r from-roseAccent to-roseSoft text-white font-display font-bold text-sm shadow-md"
+            >
+              Open WhatsApp Message 💬
+            </a>
+            <button
+              id="btn-more-confetti"
+              type="button"
+              class="w-full sm:w-auto px-5 py-3 rounded-full bg-blush border border-roseSoft/50 text-roseAccent font-display font-bold text-sm cursor-pointer"
+            >
+              More Hearts 💗
+            </button>
+          </div>
+        </div>
+
+        <!-- Need More Time State (Secondary Option Final Step) -->
+        <div id="finale-time" class="hidden space-y-5 py-2">
+          <div class="text-5xl">💛🫂</div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-cocoa">
+            Take all the time you need, Anna 💛
+          </h2>
+          <p class="text-sm sm:text-base font-semibold text-cocoaSoft">
+            I respect your heart completely. I'm right here whenever you're ready to talk, no pressure at all.
+          </p>
+          <div class="pt-1">
+            <a
+              id="wa-fallback-time"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-block w-full sm:w-auto px-6 py-3 rounded-full bg-cream border-2 border-amber-300 text-cocoa font-display font-bold text-sm shadow-sm"
+            >
+              Send on WhatsApp 💛
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="text-center text-xs font-bold text-cocoaSoft/75 pb-4">
+      Made with 100% love &amp; infinite kisses for Anna 💌
+    </footer>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // =========================================================
+      // 1. FLOATING HEARTS & CONFETTI CANVAS ENGINE
+      // =========================================================
+      const heartsCanvas = document.getElementById('hearts-canvas');
+      const hCtx = heartsCanvas.getContext('2d');
+      let w = window.innerWidth;
+      let h = window.innerHeight;
+
+      function resizeHeartsCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        heartsCanvas.width = Math.round(w * dpr);
+        heartsCanvas.height = Math.round(h * dpr);
+        hCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resizeHeartsCanvas();
+      window.addEventListener('resize', resizeHeartsCanvas);
+
+      const heartColors = ['#FF6B8B', '#FF8FA3', '#FFB3C1', '#F7A8C4', '#D8B4FE', '#FDBA74'];
+      const burstParticles = [];
+
+      // Gently floating ambient hearts & soft sparkles (optimized for smooth mobile scrolling)
+      const ambientCount = w < 640 ? 14 : Math.min(26, Math.floor((w * h) / 40000) + 14);
+      const ambients = Array.from({ length: ambientCount }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        size: Math.random() * 7 + 5,
+        vy: Math.random() * 0.45 + 0.2,
+        vx: (Math.random() - 0.5) * 0.35,
+        rot: Math.random() * Math.PI * 2,
+        vRot: (Math.random() - 0.5) * 0.015,
+        opacity: Math.random() * 0.25 + 0.14,
+        color: heartColors[Math.floor(Math.random() * heartColors.length)],
+      }));
+
+      function drawHeartShape(ctx, x, y, size, rot, color, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        ctx.globalAlpha = Math.max(0, alpha);
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        const topCurve = size * 0.3;
+        ctx.moveTo(0, topCurve);
+        ctx.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, topCurve);
+        ctx.bezierCurveTo(-size / 2, (size + topCurve) / 2, 0, (size + topCurve) / 1.35, 0, size);
+        ctx.bezierCurveTo(0, (size + topCurve) / 1.35, size / 2, (size + topCurve) / 2, size / 2, topCurve);
+        ctx.bezierCurveTo(size / 2, 0, 0, 0, 0, topCurve);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      window.spawnHeartBurst = function (originX, originY, count = 28, power = 7) {
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = (Math.random() * 0.75 + 0.25) * power;
+          burstParticles.push({
+            x: originX,
+            y: originY,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 2.4,
+            gravity: 0.14,
+            size: Math.random() * 10 + 7,
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.16,
+            alpha: 1,
+            decay: Math.random() * 0.012 + 0.012,
+            color: heartColors[Math.floor(Math.random() * heartColors.length)],
+          });
+        }
+      };
+
+      function animateCanvas() {
+        hCtx.clearRect(0, 0, w, h);
+
+        for (let i = 0; i < ambients.length; i++) {
+          const a = ambients[i];
+          a.y -= a.vy;
+          a.x += a.vx;
+          a.rot += a.vRot;
+          if (a.y < -20) {
+            a.y = h + 20;
+            a.x = Math.random() * w;
+          }
+          if (a.x < -20) a.x = w + 20;
+          if (a.x > w + 20) a.x = -20;
+          drawHeartShape(hCtx, a.x, a.y, a.size, a.rot, a.color, a.opacity);
+        }
+
+        for (let i = burstParticles.length - 1; i >= 0; i--) {
+          const p = burstParticles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += p.gravity;
+          p.rot += p.vRot;
+          p.alpha -= p.decay;
+          if (p.alpha <= 0) {
+            burstParticles.splice(i, 1);
+            continue;
+          }
+          drawHeartShape(hCtx, p.x, p.y, p.size, p.rot, p.color, p.alpha);
+        }
+
+        requestAnimationFrame(animateCanvas);
+      }
+      animateCanvas();
+
+      // =========================================================
+      // 2. GLOBAL HEART SPARKLE TAP TRAIL
+      // =========================================================
+      const tapIcons = ['💗', '✨', '🌸', '💕'];
+      let lastSparkleTime = 0;
+
+      document.addEventListener('pointerdown', (e) => {
+        const now = Date.now();
+        if (now - lastSparkleTime < 90) return;
+        lastSparkleTime = now;
+
+        const el = document.createElement('span');
+        el.className = 'tap-sparkle';
+        el.textContent = tapIcons[Math.floor(Math.random() * tapIcons.length)];
+        el.style.left = `${e.clientX}px`;
+        el.style.top = `${e.clientY}px`;
+        el.style.fontSize = `${Math.floor(Math.random() * 8) + 14}px`;
+        el.style.setProperty('--dx', `${(Math.random() - 0.5) * 44}px`);
+        el.style.setProperty('--rot', `${(Math.random() - 0.5) * 45}deg`);
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 880);
+      });
+
+      // =========================================================
+      // 3. LOCAL ./song.mp3 PLAYER STARTING AT 1:50 (110s)
+      // =========================================================
+      const START_TIME_SEC = 110; // 1:50
+      const bgSong = document.getElementById('bg-song');
+      const musicPill = document.getElementById('music-player-pill');
+      const musicToggleBtn = document.getElementById('music-toggle-btn');
+      const vinylDisc = document.getElementById('vinyl-disc');
+      const musicStatusText = document.getElementById('music-status-text');
+
+      let isPlayingSong = false;
+      let hasSeekedInitial = false;
+      let fadeInterval = null;
+
+      function updateVinylUI(playing, customStatus) {
+        isPlayingSong = playing;
+        if (playing) {
+          vinylDisc.classList.add('vinyl-spinning');
+          musicStatusText.textContent = customStatus || 'Playing 🎶';
+        } else {
+          vinylDisc.classList.remove('vinyl-spinning');
+          musicStatusText.textContent = customStatus || 'Tap to play 🎵';
+        }
+      }
+
+      function seekToStart() {
+        try {
+          if (bgSong.readyState >= 1) {
+            if (!isNaN(bgSong.duration) && bgSong.duration > START_TIME_SEC) {
+              bgSong.currentTime = START_TIME_SEC;
+              hasSeekedInitial = true;
+            } else if (!isNaN(bgSong.duration) && bgSong.duration > 0) {
+              bgSong.currentTime = 0;
+              hasSeekedInitial = true;
+            }
+          }
+        } catch (err) {
+          // Will retry on canplay/playing
+        }
+      }
+
+      function fadeInVolume() {
+        if (fadeInterval) clearInterval(fadeInterval);
+        bgSong.volume = 0.08;
+        let vol = 0.08;
+        fadeInterval = setInterval(() => {
+          vol = Math.min(0.85, vol + 0.07);
+          bgSong.volume = vol;
+          if (vol >= 0.85) {
+            clearInterval(fadeInterval);
+            fadeInterval = null;
+          }
+        }, 120);
+      }
+
+      // Ensure seek to 1:50 works reliably on Android/mobile networks even after tap
+      bgSong.addEventListener('loadedmetadata', () => {
+        if (!hasSeekedInitial) seekToStart();
+      });
+      bgSong.addEventListener('canplay', () => {
+        if (!hasSeekedInitial) seekToStart();
+      });
+      bgSong.addEventListener('playing', () => {
+        if (!hasSeekedInitial) seekToStart();
+      });
+
+      // Seamlessly loop from 1:50 when the track finishes
+      bgSong.addEventListener('ended', () => {
+        hasSeekedInitial = false;
+        seekToStart();
+        bgSong.play().catch(() => {});
+      });
+
+      bgSong.addEventListener('error', () => {
+        updateVinylUI(false, 'Add song.mp3 💿');
+      });
+
+      function startSongFromUserGesture() {
+        musicPill.classList.remove('hidden');
+        musicPill.classList.add('flex');
+
+        if (!hasSeekedInitial) seekToStart();
+        bgSong.volume = 0.1;
+
+        const playPromise = bgSong.play();
+        if (playPromise !== undefined) {
+          playPromise
+            .then(() => {
+              if (!hasSeekedInitial) seekToStart();
+              fadeInVolume();
+              updateVinylUI(true);
+            })
+            .catch(() => {
+              updateVinylUI(false, 'Tap to play 🎵');
+            });
+        }
+      }
+
+      musicToggleBtn.addEventListener('click', () => {
+        if (bgSong.paused) {
+          if (!hasSeekedInitial) seekToStart();
+          bgSong
+            .play()
+            .then(() => {
+              fadeInVolume();
+              updateVinylUI(true);
+            })
+            .catch(() => {
+              updateVinylUI(false, 'Add song.mp3 💿');
+            });
+        } else {
+          bgSong.pause();
+          updateVinylUI(false, 'Paused ⏸️');
+        }
+      });
+
+      // =========================================================
+      // 4. SCROLL REVEAL + ENVELOPE OPENING SEQUENCE
+      // =========================================================
+      let scratchInitialized = false;
+
+      function initScrollReveal() {
+        const reveals = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window) {
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('visible');
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.1, rootMargin: '0px 0px -25px 0px' }
+          );
+          reveals.forEach((el) => observer.observe(el));
+        } else {
+          reveals.forEach((el) => el.classList.add('visible'));
+        }
+        // Immediately show the opening love letter card
+        const firstSection = document.getElementById('love-letter-section');
+        if (firstSection) firstSection.classList.add('visible');
+      }
+
+      const envelopeIntro = document.getElementById('envelope-intro');
+      const openEnvelopeBtn = document.getElementById('open-envelope-btn');
+      const envelopeSvg = document.getElementById('love-envelope-svg');
+      const mainJourney = document.getElementById('main-journey');
+      let envelopeOpened = false;
+
+      openEnvelopeBtn.addEventListener('click', () => {
+        if (envelopeOpened) return;
+        envelopeOpened = true;
+
+        // Start ./song.mp3 synchronously inside the tap gesture for mobile Chrome/Safari
+        startSongFromUserGesture();
+
+        envelopeSvg.classList.add('envelope-opened');
+        const rect = openEnvelopeBtn.getBoundingClientRect();
+        window.spawnHeartBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 42, 8.5);
+
+        setTimeout(() => {
+          envelopeIntro.style.opacity = '0';
+          envelopeIntro.style.transform = 'scale(1.04)';
+          envelopeIntro.style.pointerEvents = 'none';
+
+          mainJourney.classList.remove('hidden');
+          window.scrollTo({ top: 0, behavior: 'instant' });
+          initScrollReveal();
+          requestAnimationFrame(() => initScratchCard());
+
+          setTimeout(() => {
+            envelopeIntro.classList.add('hidden');
+          }, 680);
+        }, 560);
+      });
+
+      // =========================================================
+      // 5. BOMBARD WITH KISSES BUTTON
+      // =========================================================
+      const btnBombardKisses = document.getElementById('btn-bombard-kisses');
+      const kissCounterText = document.getElementById('kiss-counter-text');
+      const mwaLabels = ['mwa 💋', 'mwah! 💗', 'forehead kiss 🥺', 'huggie!! 🫂', 'MWA MWA 💋', 'boop! 🌸'];
+      let kissCount = 0;
+
+      btnBombardKisses.addEventListener('click', (e) => {
+        kissCount++;
+        const rect = btnBombardKisses.getBoundingClientRect();
+        const cx = e.clientX || rect.left + rect.width / 2;
+        const cy = e.clientY || rect.top + rect.height / 2;
+
+        window.spawnHeartBurst(cx, cy, 16, 6.5);
+
+        for (let i = 0; i < 4; i++) {
+          setTimeout(() => {
+            const sticker = document.createElement('div');
+            sticker.className = 'mwa-sticker text-xs sm:text-sm';
+            sticker.textContent = mwaLabels[Math.floor(Math.random() * mwaLabels.length)];
+            const jitterX = (Math.random() - 0.5) * Math.min(200, window.innerWidth * 0.55);
+            const jitterY = (Math.random() - 0.5) * 40;
+            sticker.style.left = `${Math.min(window.innerWidth - 65, Math.max(65, cx + jitterX))}px`;
+            sticker.style.top = `${Math.max(70, cy + jitterY)}px`;
+            sticker.style.setProperty('--dx', `${(Math.random() - 0.5) * 80}px`);
+            sticker.style.setProperty('--rot', `${(Math.random() - 0.5) * 26}deg`);
+            document.body.appendChild(sticker);
+            setTimeout(() => sticker.remove(), 1400);
+          }, i * 75);
+        }
+
+        if (kissCount === 1) {
+          kissCounterText.textContent = '1 kiss delivered!! Tap again for more 💋';
+        } else if (kissCount < 5) {
+          kissCounterText.textContent = `${kissCount} kisses delivered!! Still not enough 🥺💋`;
+        } else if (kissCount < 10) {
+          kissCounterText.textContent = `${kissCount} kisses!! Anna's cheeks are officially 100% kissed 🥰`;
+        } else {
+          kissCounterText.textContent = `${kissCount} INFINITE KISSES + HUGGIES UNLOCKED!! ╰(*°▽°*)╯💗`;
+        }
+      });
+
+      // =========================================================
+      // 6. TAPPABLE LOVE NOTE CARDS & HEART METER
+      // =========================================================
+      const loveNoteCards = document.querySelectorAll('.love-note-card');
+      const heartMeterBar = document.getElementById('heart-meter-bar');
+      const heartMeterLabel = document.getElementById('heart-meter-label');
+      let openedNotesCount = 0;
+
+      loveNoteCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          if (card.dataset.opened === 'true') return;
+          card.dataset.opened = 'true';
+          openedNotesCount++;
+
+          const noteText = card.dataset.note;
+          const bodyEl = card.querySelector('.note-body');
+          const statusEl = card.querySelector('.note-status');
+
+          bodyEl.textContent = noteText;
+          bodyEl.classList.remove('text-cocoaSoft');
+          bodyEl.classList.add('text-cocoa');
+
+          statusEl.textContent = 'Opened 💗';
+          statusEl.className = 'note-status text-[11px] font-display font-bold px-2.5 py-0.5 rounded-full bg-roseAccent text-white';
+          card.classList.add('border-roseAccent/60', 'bg-blush/90');
+
+          const pct = Math.round((openedNotesCount / loveNoteCards.length) * 100);
+          heartMeterBar.style.width = `${pct}%`;
+          heartMeterLabel.textContent = pct === 100 ? '100% Full of Love 💗' : `${pct}%`;
+
+          const rect = card.getBoundingClientRect();
+          window.spawnHeartBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, pct === 100 ? 40 : 14, 6);
+        });
+      });
+
+      // =========================================================
+      // 7. SCRATCH-OFF SECRET CARD (HiDPI Mobile-Friendly Canvas)
+      // =========================================================
+      function initScratchCard() {
+        if (scratchInitialized) return;
+        const container = document.getElementById('scratch-container');
+        const canvas = document.getElementById('scratch-canvas');
+        if (!container || !canvas) return;
+
+        const rect = container.getBoundingClientRect();
+        if (rect.width === 0) {
+          requestAnimationFrame(initScratchCard);
+          return;
+        }
+        scratchInitialized = true;
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const cssW = rect.width;
+        const cssH = rect.height;
+
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        canvas.width = Math.round(cssW * dpr);
+        canvas.height = Math.round(cssH * dpr);
+        ctx.scale(dpr, dpr);
+
+        // Shimmering pastel rose-gold/lilac foil
+        const grad = ctx.createLinearGradient(0, 0, cssW, cssH);
+        grad.addColorStop(0, '#FFD1DC');
+        grad.addColorStop(0.5, '#E9D5FF');
+        grad.addColorStop(1, '#FFC4D6');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, cssW, cssH);
+
+        // Subtle sparkle dots on foil
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
+        for (let i = 0; i < 45; i++) {
+          ctx.beginPath();
+          ctx.arc(Math.random() * cssW, Math.random() * cssH, Math.random() * 2.5 + 1, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Crisp prompt text scaled for mobile screens
+        const labelSize = Math.min(18, Math.max(14, Math.floor(cssW * 0.052)));
+        ctx.fillStyle = '#7D6169';
+        ctx.font = `700 ${labelSize}px Fredoka, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('✨ Scratch here, Anna ✨', cssW / 2, cssH / 2);
+
+        let isDrawing = false;
+        let revealed = false;
+        let strokeCounter = 0;
+
+        function scratchAt(clientX, clientY) {
+          if (revealed) return;
+          const b = canvas.getBoundingClientRect();
+          const x = clientX - b.left;
+          const y = clientY - b.top;
+
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.beginPath();
+          ctx.arc(x, y, 28, 0, Math.PI * 2);
+          ctx.fill();
+
+          strokeCounter++;
+          if (strokeCounter % 8 === 0) checkScratchProgress();
+        }
+
+        function checkScratchProgress() {
+          const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+          let cleared = 0;
+          const step = 32;
+          let samples = 0;
+          for (let i = 3; i < imgData.length; i += step) {
+            samples++;
+            if (imgData[i] < 128) cleared++;
+          }
+          if (samples > 0 && cleared / samples >= 0.42) {
+            revealed = true;
+            canvas.style.opacity = '0';
+            canvas.style.pointerEvents = 'none';
+            const b = container.getBoundingClientRect();
+            window.spawnHeartBurst(b.left + b.width / 2, b.top + b.height / 2, 34, 6.5);
+          }
+        }
+
+        canvas.addEventListener('pointerdown', (e) => {
+          isDrawing = true;
+          try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+          scratchAt(e.clientX, e.clientY);
+        });
+        canvas.addEventListener('pointermove', (e) => {
+          if (!isDrawing) return;
+          scratchAt(e.clientX, e.clientY);
+        });
+        canvas.addEventListener('pointerup', () => (isDrawing = false));
+        canvas.addEventListener('pointercancel', () => (isDrawing = false));
+
+        // Prevent accidental page scroll while rubbing on Android browsers/WebViews
+        canvas.addEventListener(
+          'touchmove',
+          (e) => {
+            if (!revealed) e.preventDefault();
+          },
+          { passive: false }
+        );
+      }
+
+      // =========================================================
+      // 8. REDEEMABLE "SORRY" COUPONS
+      // =========================================================
+      document.querySelectorAll('.coupon-ticket').forEach((ticket) => {
+        ticket.addEventListener('click', () => {
+          if (ticket.dataset.claimed === 'true') return;
+          ticket.dataset.claimed = 'true';
+
+          const badge = ticket.querySelector('.coupon-badge');
+          badge.textContent = 'CLAIMED 💗';
+          badge.classList.remove('bg-cream', 'text-roseAccent');
+          badge.classList.add('bg-roseAccent', 'text-white', 'border-roseAccent');
+          ticket.classList.add('border-roseAccent/70', 'ring-2', 'ring-roseSoft/30');
+
+          const rect = ticket.getBoundingClientRect();
+          window.spawnHeartBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 18, 6);
+        });
+      });
+
+      // =========================================================
+      // 9. PINKY PROMISES SEALING
+      // =========================================================
+      document.querySelectorAll('.promise-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          if (pill.dataset.sealed === 'true') return;
+          pill.dataset.sealed = 'true';
+
+          const stamp = pill.querySelector('.promise-stamp');
+          stamp.textContent = 'Sealed 💗';
+          stamp.classList.remove('bg-blush', 'text-cocoaSoft');
+          stamp.classList.add('bg-roseAccent', 'text-white', 'border-roseAccent');
+          pill.classList.add('border-roseAccent/65', 'bg-blush/90');
+
+          const rect = pill.getBoundingClientRect();
+          window.spawnHeartBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 16, 5.5);
+        });
+      });
+
+      // =========================================================
+      // 10. PLAYFUL FINALE + AUTOMATIC WHATSAPP REDIRECT
+      // =========================================================
+      const WHATSAPP_NUMBER = '919241762133';
+      const MSG_YAY = 'Okay fine... come here ❤️';
+      const MSG_TIME = 'I need a tiny bit more time 💛';
+
+      const WA_URL_YAY = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(MSG_YAY)}`;
+      const WA_URL_TIME = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(MSG_TIME)}`;
+
+      const finaleQuestion = document.getElementById('finale-question');
+      const finaleYay = document.getElementById('finale-yay');
+      const finaleTime = document.getElementById('finale-time');
+      const btnComeHere = document.getElementById('btn-come-here');
+      const btnStillMad = document.getElementById('btn-still-mad');
+      const btnMoreConfetti = document.getElementById('btn-more-confetti');
+      const waFallbackYay = document.getElementById('wa-fallback-yay');
+      const waFallbackTime = document.getElementById('wa-fallback-time');
+
+      waFallbackYay.href = WA_URL_YAY;
+      waFallbackTime.href = WA_URL_TIME;
+
+      function launchBigHeartShower() {
+        const cw = window.innerWidth;
+        const ch = window.innerHeight;
+        window.spawnHeartBurst(cw * 0.5, ch * 0.48, 70, 9.5);
+        setTimeout(() => window.spawnHeartBurst(cw * 0.22, ch * 0.42, 38, 7.5), 200);
+        setTimeout(() => window.spawnHeartBurst(cw * 0.78, ch * 0.42, 38, 7.5), 380);
+      }
+
+      function openWhatsAppSafely(url) {
+        const win = window.open(url, '_blank', 'noopener,noreferrer');
+        // Fallback for Android in-app browsers (WhatsApp/Instagram WebView) that block window.open
+        if (!win) {
+          setTimeout(() => {
+            window.location.href = url;
+          }, 550);
+        }
+      }
+
+      // Primary Button: "Okay fine... come here ❤️"
+      btnComeHere.addEventListener('click', () => {
+        finaleQuestion.classList.add('hidden');
+        finaleYay.classList.remove('hidden');
+        launchBigHeartShower();
+        openWhatsAppSafely(WA_URL_YAY);
+      });
+
+      btnMoreConfetti.addEventListener('click', launchBigHeartShower);
+
+      // Secondary Button: "Still mad 😤" -> 3 playful hops -> 4th click opens WhatsApp
+      let madStep = 0;
+      btnStillMad.addEventListener('click', () => {
+        madStep++;
+        const hopX = window.innerWidth < 640 ? 8 : 16;
+
+        if (madStep === 1) {
+          btnStillMad.textContent = 'Are you sureee Anna? 🥺';
+          btnStillMad.style.transform = `translate(${hopX}px, -6px) rotate(2deg)`;
+        } else if (madStep === 2) {
+          btnStillMad.textContent = 'Not even for infinite mwa mwa kisses? 😘';
+          btnStillMad.style.transform = `translate(-${hopX}px, 5px) rotate(-2deg)`;
+        } else if (madStep === 3) {
+          btnStillMad.textContent = MSG_TIME;
+          btnStillMad.style.transform = 'translate(0px, 0px) rotate(0deg)';
+          btnStillMad.classList.remove('bg-lavender');
+          btnStillMad.classList.add('bg-cream', 'border-amber-300');
+        } else {
+          // 4th click ("I need a tiny bit more time 💛"): open WhatsApp cleanly on mobile
+          finaleQuestion.classList.add('hidden');
+          finaleTime.classList.remove('hidden');
+          openWhatsAppSafely(WA_URL_TIME);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
